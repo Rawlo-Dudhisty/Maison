@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #c9a96e;
+  --ink: #1a1a1a;
+  --cream: #fafaf8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+h1,h2,h3,h4,h5,h6 { font-family: 'Cormorant Garamond', serif; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+@layer components {
+  .btn-primary {
+    @apply bg-ink text-white px-6 py-3 font-body font-semibold text-xs tracking-widest 
+           transition-all duration-200 hover:bg-maison-400 active:scale-95;
+  }
+  .btn-outline {
+    @apply border border-ink text-ink px-6 py-3 font-body font-semibold text-xs tracking-widest 
+           transition-all duration-200 hover:bg-ink hover:text-white active:scale-95;
+  }
+  .btn-gold {
+    @apply bg-maison-400 text-white px-6 py-3 font-body font-semibold text-xs tracking-widest 
+           transition-all duration-200 hover:bg-maison-500 active:scale-95;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-stone-100 overflow-hidden;
+  }
+  .input {
+    @apply w-full border border-stone-200 px-4 py-3 text-sm font-body focus:outline-none 
+           focus:border-maison-400 transition-colors bg-white;
+  }
+  .badge {
+    @apply text-[10px] font-body font-bold px-2.5 py-1 rounded-full tracking-wider;
+  }
+}
